@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catiri Digital • Guia do minhasaude.rio</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><nav><button id="brand" aria-label="Catiri Digital, início"><svg viewBox="0 0 44 44" width="41" aria-hidden="true"><path fill="#13b9ed" d="M2 16Q2 2 16 2H28Q42 2 42 16V25Q42 38 28 38H17L5 43V34Q2 31 2 25Z"/><path d="M22 11V29M13 20H31" stroke="#002b6b" stroke-width="6" stroke-linecap="round"/></svg>Catiri <em>Digital</em></button><div><button id="font" aria-label="Alternar tamanho da letra">A+</button><button id="contrast" aria-label="Alto contraste" aria-pressed="false">◐</button></div></nav></header>
+<main>
+<section>
+<div class="bar"><button id="back">← Voltar</button><span>GUIA DO MINHASAÚDE.RIO</span><button id="listen">▷ Ouvir</button></div>
+<div id="chat" aria-live="polite"></div>
+<form><label for="ask">Escreva sua dúvida</label><div class="box"><input id="ask" maxlength="160" autocomplete="off" placeholder="Ex.: Não acho meu dentista"><button aria-label="Enviar pergunta">➜</button></div><small id="notice" role="status">Não informe CPF, senha ou dados de saúde.</small></form>
+</section>
+<aside><strong>Guia independente • Projeto de extensão</strong><p>Para usuários do CMS Catiri. Este guia não acessa cadastros nem marca consultas.</p>
+<a href="https://minhasaude.rio/" target="_blank" rel="noopener noreferrer">Abrir minhasaude.rio ↗</a> <button id="sources">Ver fontes</button> <button id="reset">Recomeçar</button></aside>
+</main>
+<script src="dados.js"></script><script src="guia.js"></script><script src="script.js"></script>
+</html>

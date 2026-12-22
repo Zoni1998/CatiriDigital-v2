@@ -1,0 +1,180 @@
+* { box-sizing: border-box }
+body {
+  --navy: #002b6b;
+  --blue: #0051a0;
+  --cyan: #13b9ed;
+  --paper: white;
+  --ink: #173a68;
+  --line: #ccdeef;
+  --soft: #edf7ff;
+  --light: white;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.05rem/1.5 Segoe UI, Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+body.dark {
+  color-scheme: dark;
+  --paper: var(--navy);
+  --ink: var(--light);
+  --line: #87bfff;
+  --soft: #124780;
+  --surface: #0b3975;
+}
+button, input { font: inherit; color: inherit }
+button {
+  background: transparent;
+  cursor: pointer;
+  font-weight: 650;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  padding: 6px 12px;
+}
+button:hover { background: var(--soft) }
+:focus-visible { outline: 3px solid #ef9400; outline-offset: 3px }
+header, .bar { color: var(--light) }
+header { background: var(--navy) }
+nav, section, aside { width: min(92%, 1060px); margin: auto }
+nav, nav div, #brand, .bar, .box, .choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+nav { padding: 16px 0; border-bottom: 1px solid #ffffff36 }
+#brand { padding: 0; font-size: 1.65rem; letter-spacing: -.04em; gap: 6px }
+#brand em { font-style: normal; color: var(--cyan) }
+nav div button, .bar button { border: 1px solid #ffffff80; min-width: 44px }
+header button:hover, .bar button:hover { background: #ffffff20 }
+.bar { position: relative; padding: 18px 0; font-size: .94rem }
+.bar span { font-weight: 700; letter-spacing: .09em; font-size: .8rem }
+.home #back { display: none }
+.home .bar span { border-left: 5px solid var(--cyan); padding-left: 12px }
+section { position: relative; isolation: isolate }
+section::before {
+  content: ;
+  position: absolute;
+  inset: 0 calc((100% - 100vw) / 2) auto;
+  height: 160px;
+  background: linear-gradient(0deg,var(--blue),var(--navy) 72%);
+  z-index: -1;
+}
+main { overflow: clip }
+.home section::before { display: none }
+.home .bar { background: var(--navy); box-shadow: 0 0 0 100vmax var(--navy); clip-path: inset(0 -100vmax) }
+.home #chat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 7%;
+  align-items: center;
+  position: relative;
+}
+.intro { padding: 14px 0 46px }
+body:not(.dark) .intro,
+body:not(.dark) .box input { color: #000 }
+body:not(.dark) .box input::placeholder { color: #000; opacity: 1 }
+.home #chat > h2, .home h2 + .choices { grid-column: 1 / -1; background: var(--paper) }
+.home #chat > h2 {
+  margin: 0;
+  padding: 30px 0 20px;
+
+}
+.home h2 + .choices {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+
+}
+h1,h2 { line-height: 1.15; letter-spacing: -.035em }
+h1 { font-size: 1.9rem; margin: 12px 0 16px }
+.intro h1 { font-size: clamp(2rem,3.6vw,2.8rem); margin-top: 0 }
+.intro p { font-size: 1.16rem; max-width: 38ch }
+p { margin: 8px 0 20px }
+.choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
+.choice {
+  border: 1px solid var(--line);
+  text-align: left;
+  padding: 14px;
+  min-height: 70px;
+  line-height: 1.3;
+  background: var(--paper);
+  color: var(--ink);
+}
+.choice b { font-size: 1.45rem }
+.choice::after { content: '›'; font-size: 1.6rem; margin-left: auto }
+.choice:hover { border-color: var(--cyan); background: var(--soft) }
+.intro + .choices { padding-bottom: 36px }
+.intro + .choices .choice {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  border-radius: 16px;
+  min-height: 134px;
+  font-size: 1.1rem;
+}
+.intro + .choices b { font-size: 2rem }
+.intro + .choices .choice::after { display: none }
+.intro + .choices .choice:first-child, progress ~ .choices .choice:first-child, .box button {
+  background: linear-gradient(#05ddf7,#13b9ed);
+  color: #00234f;
+  border: 0;
+}
+.dark .choice, .dark .box { background: var(--surface) }
+.dark nav div button, .dark .bar button { border-color: var(--line) }
+.dark .choice:hover { background: var(--soft) }
+.dark .intro + .choices .choice:first-child,
+.dark progress ~ .choices .choice:first-child,
+.dark .box button {
+  background: var(--blue);
+  color: var(--ink);
+}
+.dark .box input::placeholder { color: var(--ink); opacity: 1 }
+.dark :focus-visible { outline-color: var(--cyan) }
+.intro + .choices button:hover, progress ~ .choices button:hover { box-shadow: inset 0 0 0 3px var(--blue) }
+body:not(.home) section { max-width: 790px }
+body:not(.home) #chat { padding: 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px }
+.reply { font-weight: 700; margin: 0 0 6px }
+progress { width: 100%; accent-color: var(--cyan) }
+progress ~ .choices .choice:first-child { grid-column: 1 / -1 }
+form { margin-top: 22px }
+label { font-weight: 650 }
+.box { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 6px; margin: 7px 0 }
+.box input { width: 100%; min-width: 0; padding: 6px; border: 0; background: transparent }
+.box button { min-width: 48px; font-size: 1.25rem }
+aside { font-size: .92rem; text-align: center; padding: 22px 0; margin-top: 30px; border-top: 1px solid var(--line) }
+aside p { margin: 4px 0 }
+a, aside button { color: var(--blue); font-weight: 650 }
+.dark a, .dark aside button, .dark #brand em { color: var(--ink) }
+.dark a { text-decoration-color: var(--cyan); text-underline-offset: 4px }
+li { margin-bottom: 12px }
+@media (max-width: 980px) {
+  .home h2 + .choices { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .home #chat { column-gap: 4% }
+}
+@media (max-width: 760px) {
+  .home #chat { grid-template-columns: 100% }
+
+  .intro { padding: 0 0 20px }
+  .intro p { font-size: 1rem; margin-bottom: 10px }
+  .intro form { margin-top: 12px }
+  .intro + .choices { padding-bottom: 24px }
+  .intro + .choices .choice { min-height: 106px; padding: 10px; gap: 4px; font-size: 1rem }
+  .intro + .choices b { font-size: 1.6rem }
+  nav, .bar { padding: 10px 0; gap: 4px }
+  nav div { gap: 4px }
+  #brand { font-size: 1.15rem; gap: 4px }
+  #brand svg { width: 30px }
+  .bar span { font-size: .67rem; letter-spacing: .04em }
+  body:not(.home) .bar span { display: none }
+  .choices { gap: 8px }
+  body:not(.home) #chat { padding: 16px }
+  h1 { font-size: 1.5rem }
+}
+@media (max-width: 550px) {
+  .choices, .home h2 + .choices { grid-template-columns: 1fr }
+  .intro + .choices { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .choice { min-height: 58px; padding: 10px 12px }
+  nav div button { padding: 4px }
+  #brand { font-size: min(1.15rem,5.6vw) }
+}
+
